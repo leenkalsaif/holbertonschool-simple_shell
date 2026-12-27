@@ -7,7 +7,7 @@ hsh \- a simple UNIX command interpreter
 .B hsh
 reads commands from standard input, one per line, and executes them.
 It displays the prompt "($) " when standard input is a terminal.
-Each command must be the path of a program, without arguments.
+Each command is the path of a program, followed by optional arguments.
 .SH EXIT STATUS
 The status of the last command executed. 127 if the program was not found,
 126 if permission was denied.
@@ -16,7 +16,7 @@ The status of the last command executed. 127 if the program was not found,
 echo "/bin/ls" | ./hsh
 .fi
 .SH BUGS
-Arguments, PATH lookup, built-ins, pipes and redirections are not supported.
+PATH lookup, built-ins, pipes and redirections are not supported.
 .SH SEE ALSO
 .BR sh (1),
 .BR execve (2),

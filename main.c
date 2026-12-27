@@ -10,7 +10,7 @@
  */
 int main(int argc, char **argv, char **env)
 {
-	char *line = NULL, *cmd;
+	char *line = NULL, *args[MAX_ARGS];
 	size_t size = 0;
 	int count = 0, status = 0;
 
@@ -22,9 +22,9 @@ int main(int argc, char **argv, char **env)
 		if (getline(&line, &size, stdin) == -1)
 			break;
 		count++;
-		cmd = trim_line(line);
-		if (*cmd != '\0')
-			status = execute(cmd, argv[0], count, env, line);
+		split_line(line, args);
+		if (args[0] != NULL)
+			status = execute(args, argv[0], count, env, line);
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);

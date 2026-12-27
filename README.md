@@ -23,11 +23,11 @@ Non-interactive mode:
 ## Features (version 0.1)
 
 - Displays a prompt and waits for a command
-- Runs a program given by its path
+- Runs a program given by its path, with its arguments
 - Prints an error if the program cannot be run
 - Handles end of file (Ctrl+D)
 
-Arguments, PATH lookup and built-ins are not supported yet.
+PATH lookup and built-ins are not supported yet.
 
 ## Files
 
