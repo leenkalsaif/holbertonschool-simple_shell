@@ -1,6 +1,17 @@
 #include "shell.h"
 
 /**
+ * is_blank - checks for a space, tab or newline
+ * @c: character to check
+ *
+ * Return: 1 if blank, 0 otherwise
+ */
+int is_blank(char c)
+{
+	return (c == ' ' || c == '\t' || c == '\n');
+}
+
+/**
  * trim_line - removes spaces, tabs and newline around a command
  * @line: line read from input, modified in place
  *
@@ -8,11 +19,13 @@
  */
 char *trim_line(char *line)
 {
-	size_t len;
+	int len = 0;
 
-	line += strspn(line, " \t\n");
-	len = strlen(line);
-	while (len > 0 && strchr(" \t\n", line[len - 1]) != NULL)
+	while (is_blank(*line))
+		line++;
+	while (line[len] != '\0')
+		len++;
+	while (len > 0 && is_blank(line[len - 1]))
 		line[--len] = '\0';
 	return (line);
 }
@@ -44,7 +57,7 @@ int execute(char *cmd, char *name, int count, char **env, char *line)
 	if (pid == 0)
 	{
 		execve(cmd, args, env);
-		code = (errno == EACCES) ? 126 : 127;
+		code = (access(cmd, F_OK) == 0) ? 126 : 127;
 		fprintf(stderr, "%s: %d: %s: %s\n", name, count, cmd,
 			code == 126 ? "Permission denied" : "not found");
 		free(line);
