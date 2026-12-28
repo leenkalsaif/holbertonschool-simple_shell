@@ -39,10 +39,15 @@ int execute(char **args, char *name, int count, char **env, char *line)
 	cmd_path = resolve_path(args[0], env);
 	if (cmd_path == NULL)
 	{
-		code = (access(args[0], F_OK) == 0) ? 126 : 127;
-		fprintf(stderr, "%s: %d: %s: %s\n", name, count, args[0],
-			code == 126 ? "Permission denied" : "not found");
-		return (code);
+		if (strchr(args[0], '/') != NULL && access(args[0], F_OK) == 0)
+		{
+			fprintf(stderr, "%s: %d: %s: Permission denied\n",
+				name, count, args[0]);
+			return (126);
+		}
+		fprintf(stderr, "%s: %d: %s: not found\n",
+			name, count, args[0]);
+		return (127);
 	}
 	pid = fork();
 	if (pid == -1)
