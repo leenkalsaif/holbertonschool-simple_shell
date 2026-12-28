@@ -25,7 +25,7 @@ int main(int argc, char **argv, char **env)
 		split_line(line, args);
 		if (args[0] != NULL)
 		{
-			if (handle_builtin(args, status, &should_exit, &status) == 0)
+			if (handle_builtin(args, env, status, &should_exit, &status) == 0)
 				status = execute(args, argv[0], count, env, line);
 		}
 	}
