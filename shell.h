@@ -13,6 +13,8 @@
 
 void split_line(char *line, char **args);
 char *resolve_path(char *cmd, char **env);
+int handle_builtin(char **args, int last_status, int *should_exit,
+	int *status_out);
 int execute(char **args, char *name, int count, char **env, char *line);
 
 #endif /* SHELL_H */

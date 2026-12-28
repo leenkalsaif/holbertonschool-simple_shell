@@ -12,10 +12,10 @@ int main(int argc, char **argv, char **env)
 {
 	char *line = NULL, *args[MAX_ARGS];
 	size_t size = 0;
-	int count = 0, status = 0;
+	int count = 0, status = 0, should_exit = 0;
 
 	(void)argc;
-	while (1)
+	while (!should_exit)
 	{
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, "($) ", 4);
@@ -24,7 +24,10 @@ int main(int argc, char **argv, char **env)
 		count++;
 		split_line(line, args);
 		if (args[0] != NULL)
-			status = execute(args, argv[0], count, env, line);
+		{
+			if (handle_builtin(args, status, &should_exit, &status) == 0)
+				status = execute(args, argv[0], count, env, line);
+		}
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);
